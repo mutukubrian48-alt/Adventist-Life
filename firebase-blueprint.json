@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Church announcements and news updates.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the announcement." },
+        "content": { "type": "string", "description": "The detailed content of the announcement." },
+        "date": { "type": "string", "format": "date-time", "description": "When the announcement was posted." },
+        "author": { "type": "string", "description": "Who posted the announcement." },
+        "important": { "type": "boolean", "description": "If this announcement is high priority." }
+      },
+      "required": ["title", "content", "date"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "Metadata for important church documents.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The filename or title of the document." },
+        "description": { "type": "string", "description": "Brief description of its contents." },
+        "content": { "type": "string", "description": "The text content if the document was written in-app." },
+        "category": { "type": "string", "description": "Category like 'Policy', 'Budget', 'Sermon Notes'." },
+        "fileType": { "type": "string", "description": "e.g., pdf, docx, jpg, note." },
+        "url": { "type": "string", "description": "Link to the document." },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "uploadedAt"]
+    },
+    "Hymn": {
+      "title": "Hymn",
+      "description": "SDA Hymnal and Nyimbo za Kristo lyrics.",
+      "type": "object",
+      "properties": {
+        "number": { "type": "number", "description": "The hymn number." },
+        "title": { "type": "string", "description": "The title of the hymn." },
+        "lyrics": { "type": "string", "description": "The full verses and choruses." },
+        "book": { "type": "string", "enum": ["SDA Hymnal", "Nyimbo za Kristo"], "description": "Which hymnal this belongs to." }
+      },
+      "required": ["number", "title", "lyrics", "book"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Church membership details.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "registryNumber": { "type": "string" },
+        "role": { "type": "string", "enum": ["Elder", "Deacon", "Deaconess", "Member", "Youth", "Children"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "role"]
+    }
+  },
+  "firestore": {
+    "announcements": { "schema": "Announcement", "description": "Collection for church announcements." },
+    "documents": { "schema": "Document", "description": "Collection for important document links." },
+    "hymns": { "schema": "Hymn", "description": "Collection for hymn lyrics." },
+    "members": { "schema": "Member", "description": "Collection for church membership management." }
+  }
+}
